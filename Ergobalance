@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เบาะนั่งอัจฉริยะ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: phone-first single column (max 520px). Onboarding -> login -> four-tab app with a fixed bottom bar, following the dark dashboard reference. */
+:root{
+  --bg:#12171b; --surface:#1b2227; --surface2:#242d33; --line:#2f3a42;
+  --fg:#e8eef1; --muted:#97a5ae; --accent:#3ec6a4; --accent2:#3b8fd9; --on-accent:#05231b;
+  --good:#4cc38a; --fair:#f2b13c; --poor:#ef5b5b;
+  --font-display:'Prompt','IBM Plex Sans Thai',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans Thai',system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f1f5f7; --surface:#ffffff; --surface2:#e8eff3; --line:#d5dfe5;
+    --fg:#141b20; --muted:#58676f; --accent:#0e8f76; --accent2:#2a74bd; --on-accent:#ffffff;
+    --good:#1d9a61; --fair:#b87400; --poor:#d13b3b; color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f1f5f7; --surface:#ffffff; --surface2:#e8eff3; --line:#d5dfe5;
+  --fg:#141b20; --muted:#58676f; --accent:#0e8f76; --accent2:#2a74bd; --on-accent:#ffffff;
+  --good:#1d9a61; --fair:#b87400; --poor:#d13b3b; color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.6 var(--font-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding-block:12px 104px}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;font-weight:600}
+h1{font-size:26px;line-height:1.25}
+h2{font-size:17px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:22px 0 10px}
+h2 small{font:400 12px var(--font-body);color:var(--muted);letter-spacing:.02em}
+.muted{color:var(--muted)}
+.sm{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:6px 2px}
+.brand{display:flex;align-items:center;gap:10px;font:600 16px var(--font-display);min-width:0}
+.brand svg{width:30px;height:30px;flex:none;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge[data-k="demo"]{color:var(--fair);border-color:color-mix(in srgb,var(--fair) 45%,var(--line))}
+.badge[data-k="ok"]{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.card+.card{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:500}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent;color:var(--on-accent);font-weight:600}
+.btn.primary:disabled{opacity:.4;cursor:not-allowed}
+.btn.block{width:100%}
+.btn.small{min-height:36px;padding:0 12px;font-size:13px}
+.btn.danger{color:var(--poor);border-color:color-mix(in srgb,var(--poor) 40%,var(--line))}
+.link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+
+/* forms */
+.form{display:grid;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:grid;gap:6px;min-width:0}
+.field>label,.field>legend{font-size:13px;color:var(--muted);padding:0}
+fieldset.field{border:0;margin:0;padding:0}
+input[type=text],input[type=number],input[type=email],input[type=password],input[type=url]{width:100%;min-height:44px;padding:0 12px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;color:var(--fg)}
+input::placeholder{color:var(--muted);opacity:.7}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);cursor:pointer;font-size:14px}
+.seg input:checked+label{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface2))}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.err{color:var(--poor);font-size:13px;min-height:1.2em}
+
+.hero{padding-block:18px 14px;display:grid;gap:6px}
+.hero p{margin:0;color:var(--muted)}
+
+/* BMI */
+.bmi{background:var(--surface2);border-radius:12px;padding:14px;display:grid;gap:10px}
+.bmi-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bmi-val{font:700 34px/1 var(--font-display)}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:500;border:1px solid currentColor}
+.bmi-bar{position:relative;height:10px;border-radius:99px;display:flex;overflow:visible}
+.bmi-bar i{display:block;height:100%}
+.bmi-bar i:first-child{border-radius:99px 0 0 99px}.bmi-bar i:nth-child(5){border-radius:0 99px 99px 0}
+.bmi-mark{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--fg);transform:translateX(-50%)}
+.bmi-sc{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+
+/* home */
+.seat{display:flex;align-items:center;gap:14px}
+.seat-ico{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--surface2);color:var(--muted);border:2px solid var(--line)}
+.seat-ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seat[data-on="1"] .seat-ico{color:var(--good);border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface2))}
+@media (prefers-reduced-motion:no-preference){.seat[data-on="1"] .seat-ico{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 40%,transparent)}50%{box-shadow:0 0 0 9px transparent}}
+.seat-tx{flex:1;min-width:0}
+.seat-st{font:600 20px var(--font-display)}
+.alert{margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--fair) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--fair) 45%,var(--line));font-size:14px}
+.big{font:700 38px/1.15 var(--font-display);font-variant-numeric:tabular-nums}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.stat{background:var(--surface2);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:600 22px var(--font-display);font-variant-numeric:tabular-nums}
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--surface2);margin:8px 0}
+.stack i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+svg.ch{display:block;width:100%;height:auto;overflow:visible}
+svg .t{fill:var(--muted);font:11px var(--font-body)}
+svg .tb{fill:var(--fg);font:600 11px var(--font-body)}
+svg .gl{stroke:var(--line);stroke-width:1}
+
+/* risk */
+.camBox{position:relative;border-radius:10px;overflow:hidden;background:var(--surface2);aspect-ratio:4/3;max-width:100%}
+.camBox canvas,.camBox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--surface2);color:var(--muted)}
+.cam-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.gauge-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:center}
+@media (max-width:400px){.gauge-wrap{grid-template-columns:1fr}}
+.cls{font:600 20px var(--font-display)}
+.ang{display:grid;gap:8px}
+.ang div{background:var(--surface2);border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.ang b{font-variant-numeric:tabular-nums}
+.tipline{margin:12px 0 0;font-size:14px}
+details.card>summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"+";color:var(--muted);font-size:20px;line-height:1}
+details.card[open]>summary::after{content:"−"}
+details>.inner{margin-top:12px;display:grid;gap:10px}
+
+/* protect */
+.bodymap{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
+.bodymap svg{width:100%;height:auto}
+.rank{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.rank li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.rk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--font-display);color:var(--on-accent);background:var(--c)}
+.rk-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rk-h b{font:600 16px var(--font-display)}
+.meter{height:6px;border-radius:99px;background:var(--surface2);margin:6px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--c);border-radius:99px}
+.adv h3{font-size:14px;margin:12px 0 4px;color:var(--accent)}
+.adv ul{margin:0;padding-left:20px}
+.adv li{margin:3px 0}
+.warn{border-color:color-mix(in srgb,var(--poor) 40%,var(--line))}
+.note{font-size:12.5px;color:var(--muted)}
+
+/* profile */
+.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 26px var(--font-display);background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);flex:none}
+.pr-head{display:flex;align-items:center;gap:14px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.kv div{background:var(--surface2);border-radius:10px;padding:8px 12px}
+.kv small{display:block;color:var(--muted);font-size:12px}
+.kv b{font:600 17px var(--font-display);font-variant-numeric:tabular-nums}
+.row-btn{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.keybox{display:flex;gap:8px;align-items:center;margin-top:8px}
+.keybox code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;background:var(--surface2);padding:10px 12px;border-radius:10px;font-size:13px}
+.keybox .btn{flex:none}
+.keybox input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.08em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.sym{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-size:13px}
+.sym[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface2))}
+.ai-item{background:var(--surface2);border-radius:12px;padding:14px;margin-top:12px}
+.ai-item>b{font:600 16px var(--font-display);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ai-item .why{margin:6px 0 0;color:var(--muted);font-size:14px}
+.ai-item h3{font-size:13px;margin:12px 0 4px;color:var(--accent)}
+.ai-item ul{margin:0;padding-left:20px}
+.ai-item li{margin:4px 0}
+.ai-warn{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--poor) 40%,var(--line));font-size:14px}
+
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+  padding:6px max(16px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nav button{display:grid;justify-items:center;gap:2px;background:none;border:0;border-top:3px solid transparent;padding:6px 2px;color:var(--muted);font-size:12px;cursor:pointer;border-radius:0 0 8px 8px;min-height:52px}
+.nav button[aria-current="page"]{color:var(--accent);border-top-color:var(--accent)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+      <span>เบาะนั่งอัจฉริยะ</span>
+    </div>
+    <span class="badge" id="badge"></span>
+  </header>
+
+  <!-- ONBOARDING -->
+  <section id="onboard" hidden>
+    <div class="hero">
+      <h1>เริ่มต้นใช้งาน</h1>
+      <p>กรอกข้อมูลร่างกายของคุณ เพื่อให้ระบบประเมินท่านั่งและคำแนะนำได้ตรงกับคุณ</p>
+    </div>
+    <form id="pf" class="card form" novalidate>
+      <div class="field"><label for="f-name">ชื่อ</label><input id="f-name" type="text" autocomplete="given-name" placeholder="เช่น ณัฐ" maxlength="40"></div>
+      <div class="grid2">
+        <div class="field"><label for="f-age">อายุ (ปี)</label><input id="f-age" type="number" inputmode="numeric" min="10" max="100" placeholder="17"></div>
+        <fieldset class="field"><legend>เพศ</legend>
+          <div class="seg">
+            <input type="radio" name="sex" id="sx-m" value="ชาย"><label for="sx-m">ชาย</label>
+            <input type="radio" name="sex" id="sx-f" value="หญิง"><label for="sx-f">หญิง</label>
+            <input type="radio" name="sex" id="sx-o" value="อื่น ๆ"><label for="sx-o">อื่น ๆ</label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="f-h">ส่วนสูง (ซม.)</label><input id="f-h" type="number" inputmode="decimal" min="100" max="230" placeholder="170"></div>
+        <div class="field"><label for="f-w">น้ำหนัก (กก.)</label><input id="f-w" type="number" inputmode="decimal" min="25" max="250" placeholder="60"></div>
+      </div>
+      <div class="bmi" id="bmiBox"></div>
+      <div class="err" id="pfErr" role="alert"></div>
+      <button class="btn primary block" id="pfGo" type="submit">เริ่มใช้งาน</button>
+      <button class="link" id="pfCancel" type="button" hidden>ยกเลิก</button>
+    </form>
+    <p class="muted sm" style="text-align:center;margin-top:16px">มีบัญชีอยู่แล้ว? <button class="link" id="toAuth" type="button">เข้าสู่ระบบ</button></p>
+  </section>
+
+  <!-- AUTH -->
+  <section id="auth" hidden>
+    <div class="hero"><h1>เข้าสู่ระบบ</h1><p id="authNote">ใช้บัญชีของคุณเพื่อดูข้อมูลการนั่งของตัวเองจากทุกอุปกรณ์</p></div>
+    <form id="af" class="card form" novalidate>
+      <div class="field"><label for="a-email">อีเมล</label><input id="a-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="a-pw">รหัสผ่าน</label><input id="a-pw" type="password" autocomplete="current-password" placeholder="อย่างน้อย 6 ตัวอักษร"></div>
+      <div class="err" id="authErr" role="alert"></div>
+      <button class="btn primary block" type="submit" id="aLogin">เข้าสู่ระบบ</button>
+      <button class="btn block" type="button" id="aSignup">สมัครสมาชิกใหม่</button>
+      <button class="link" type="button" id="aBack">ย้อนกลับ</button>
+    </form>
+  </section>
+
+  <!-- APP -->
+  <main id="app" hidden>
+    <!-- TAB 1 -->
+    <section data-tab="home">
+      <h2>สถานะเบาะตอนนี้ <small>Seat status</small></h2>
+      <div class="card">
+        <div class="seat" id="seatCard" data-on="0">
+          <div class="seat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v9"/><path d="M7 12h10v3"/><path d="M7 15h10"/><path d="M9 15v6M15 15v6"/></svg></div>
+          <div class="seat-tx"><div class="seat-st" id="seatSt">–</div><div class="muted sm" id="seatSub"></div></div>
+          <button class="btn small" id="simBtn" type="button" hidden>จำลองลุกขึ้น</button>
+          <button class="btn small" id="pairBtn" type="button" hidden>เชื่อมอุปกรณ์</button>
+        </div>
+        <div class="alert" id="sitAlert" hidden></div>
+      </div>
+
+      <h2>สรุปวันนี้ <small>Today's summary</small></h2>
+      <div class="card">
+        <div class="muted sm">เวลานั่งทั้งหมด</div>
+        <div class="big" id="todayDur">–</div>
+        <div class="stat-row">
+          <div class="stat"><span class="muted sm">จำนวนครั้งที่นั่ง</span><b id="todayN">0 ครั้ง</b></div>
+          <div class="stat"><span class="muted sm">คะแนนท่านั่งวันนี้</span><b id="todayScore">–</b></div>
+        </div>
+        <div class="muted sm" style="margin-top:14px">เวลาในแต่ละท่านั่ง</div>
+        <div class="stack" id="postBar"></div>
+        <div class="legend"><span style="--c:var(--good)">ดี <b class="num" id="lgGood"></b></span><span style="--c:var(--fair)">พอใช้ <b class="num" id="lgFair"></b></span><span style="--c:var(--poor)">เสี่ยง <b class="num" id="lgPoor"></b></span></div>
+      </div>
+
+      <h2>สถิติการนั่งรายสัปดาห์ <small>Weekly sitting</small></h2>
+      <div class="card">
+        <div id="barChart"></div>
+        <div class="legend" style="margin-top:8px"><span style="--c:var(--good)">ท่านั่งดี</span><span style="--c:var(--fair)">พอใช้</span><span style="--c:var(--poor)">เสี่ยง</span></div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section data-tab="risk" hidden>
+      <h2>ท่านั่งปัจจุบัน <small>Live posture</small></h2>
+      <div class="card">
+        <div class="camBox">
+          <img id="camImg" alt="ภาพจากกล้อง ESP32-CAM" crossorigin="anonymous" hidden>
+          <canvas id="camCv" width="320" height="240"></canvas>
+          <canvas id="camOv" width="320" height="240" hidden></canvas>
+        </div>
+        <div class="cam-meta"><span class="pill" id="camSrc">ภาพจำลอง</span><span class="muted sm" id="camMsg"></span></div>
+      </div>
+      <div class="card">
+        <div class="gauge-wrap">
+          <div id="gauge"></div>
+          <div>
+            <div class="cls" id="clsTx">–</div>
+            <div class="muted sm" id="scoreTx"></div>
+            <div class="ang" style="margin-top:10px">
+              <div><span class="muted">มุมคอ</span><b id="angNeck">–</b></div>
+              <div><span class="muted">ลำตัวเอียง</span><b id="angTrunk">–</b></div>
+            </div>
+          </div>
+        </div>
+        <p class="tipline" id="liveTip"></p>
+      </div>
+
+      <h2>ความเสี่ยงรายสัปดาห์ <small>Weekly risk</small></h2>
+      <div class="card">
+        <div id="lineChart"></div>
+        <div class="muted sm" id="lineSel" style="margin-top:6px;min-height:1.6em"></div>
+      </div>
+
+      <details class="card" style="margin-top:12px" id="camSet">
+        <summary>ตั้งค่ากล้อง ESP32-CAM</summary>
+        <div class="inner">
+          <div class="field"><label for="camUrl">ที่อยู่สตรีมภาพ</label><input id="camUrl" type="url" placeholder="http://192.168.1.50:81/stream"></div>
+          <button class="btn primary" id="camGo" type="button">เชื่อมต่อกล้อง</button>
+          <p class="note" style="margin:0">ตั้งกล้องให้เห็นผู้ใช้จากด้านข้าง ให้เห็นหู ไหล่ และสะโพกชัดเจน เปิดแอปจากเครื่องในเครือข่ายเดียวกับกล้อง (http) เพื่อให้เบราว์เซอร์ดึงภาพได้</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- TAB 3 -->
+    <section data-tab="protect" hidden>
+      <h2>ตำแหน่งที่เสี่ยงออฟฟิศซินโดรม <small>Risk areas</small></h2>
+      <div class="card">
+        <div class="bodymap">
+          <div id="bodySvg"></div>
+          <ol class="rank" id="rankList"></ol>
+        </div>
+        <p class="note" style="margin:12px 0 0" id="riskBasis"></p>
+      </div>
+
+      <h2>ผู้ช่วย AI <small>AI coach</small></h2>
+      <div class="card" id="aiCard">
+        <div class="sm muted" style="margin-bottom:8px">เลือกอาการที่รู้สึกอยู่ตอนนี้ (ถ้ามี) เพื่อให้คำแนะนำตรงจุดขึ้น</div>
+        <div class="chips" id="symChips"></div>
+        <div class="note" style="margin-top:10px">เมื่อกดขอ ระบบจะส่งอายุ เพศ BMI สรุปท่านั่ง และอาการที่เลือก (ไม่มีชื่อ) ไปประมวลผลที่บริการ AI ของ Google</div>
+        <button class="btn primary block" id="aiGo" type="button" style="margin-top:12px">ขอคำแนะนำจาก AI</button>
+        <div class="err" id="aiErr" role="alert"></div>
+        <div id="aiOut"></div>
+      </div>
+
+      <h2>คำแนะนำพื้นฐาน <small>General advice</small></h2>
+      <div id="advice"></div>
+
+      <div class="card" style="margin-top:12px">
+        <h3 style="font-size:15px;margin-bottom:6px">ทำได้ทุกวัน</h3>
+        <ul class="adv" style="margin:0;padding-left:20px">
+          <li>ลุกยืนหรือเดินสั้น ๆ ทุก 30 นาที</li>
+          <li>ปรับจอให้ขอบบนอยู่ระดับสายตา</li>
+          <li>วางเท้าราบกับพื้น หลังชิดพนักพิง</li>
+          <li>ดื่มน้ำ และพักสายตาทุก 20 นาที</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h3 style="font-size:15px;margin-bottom:6px">ควรพบแพทย์เมื่อ</h3>
+        <p style="margin:0" class="sm">ปวดร้าวลงแขนหรือขา ชา อ่อนแรง ปวดรุนแรงตอนกลางคืน หรืออาการไม่ดีขึ้นภายใน 2 สัปดาห์ แอปนี้เป็นเครื่องมือช่วยเตือนท่านั่ง ไม่ใช่การวินิจฉัยโรค</p>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section data-tab="profile" hidden>
+      <h2>โปรไฟล์ <small>Profile</small></h2>
+      <div class="card">
+        <div class="pr-head"><div class="avatar" id="prAv">?</div><div style="min-width:0"><div style="font:600 20px var(--font-display)" id="prName">–</div><div class="muted sm" id="prAcc"></div></div></div>
+        <div class="kv">
+          <div><small>อายุ</small><b id="prAge">–</b></div>
+          <div><small>เพศ</small><b id="prSex">–</b></div>
+          <div><small>ส่วนสูง</small><b id="prH">–</b></div>
+          <div><small>น้ำหนัก</small><b id="prW">–</b></div>
+        </div>
+        <div class="bmi" id="prBmi" style="margin-top:12px"></div>
+        <div class="row-btn"><button class="btn" id="prEdit" type="button">แก้ไขข้อมูล</button></div>
+      </div>
+
+      <h2>บัญชี <small>Account</small></h2>
+      <div class="card">
+        <div id="acctState" class="sm"></div>
+        <div class="row-btn">
+          <button class="btn primary" id="prLogin" type="button">เข้าสู่ระบบ</button>
+          <button class="btn danger" id="prLogout" type="button">ออกจากระบบ</button>
+        </div>
+      </div>
+
+      <h2>อุปกรณ์เบาะ <small>Seat device</small></h2>
+      <div class="card" id="devCard">
+        <div id="devNone">
+          <p class="sm muted" id="devNote" style="margin:0">เข้าสู่ระบบและตั้งค่า Supabase เพื่อเชื่อมอุปกรณ์เบาะ</p>
+          <div id="devForm" hidden>
+            <p class="sm" style="margin:0 0 10px">กรอกรหัส 6 ตัวของอุปกรณ์ (แสดงในหน้าตั้งค่า Wi-Fi ของเครื่อง)</p>
+            <div class="keybox" style="margin-top:0"><input id="devCode" type="text" maxlength="14" placeholder="เช่น A1B2C3" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="btn primary" id="devClaim" type="button">เชื่อมต่อ</button></div>
+            <div class="err" id="devErr" role="alert"></div>
+            <details style="margin-top:6px"><summary class="sm" style="cursor:pointer">ยังไม่เคยตั้งค่าอุปกรณ์?</summary>
+              <ol class="sm" style="margin:8px 0 0;padding-left:20px">
+                <li>เสียบไฟให้ ESP32 รอประมาณ 10 วินาที</li>
+                <li>ในมือถือ เปิด Wi-Fi แล้วเลือกเครือข่ายชื่อ SmartSeat-ตามด้วยรหัส 6 ตัว</li>
+                <li>หน้าตั้งค่าจะเด้งขึ้นเอง เลือก Wi-Fi บ้านและใส่รหัสผ่าน แล้วกดบันทึก</li>
+                <li>กลับมากรอกรหัส 6 ตัวในช่องด้านบน</li>
+              </ol>
+            </details>
+          </div>
+        </div>
+        <div id="devOk" hidden>
+          <div class="bmi-row"><div><div class="muted sm">อุปกรณ์ที่เชื่อมอยู่</div><div style="font:700 24px var(--font-display);letter-spacing:.06em" id="devId">–</div></div><span class="chip" id="devOn">–</span></div>
+          <div class="muted sm" id="devSeen" style="margin-top:6px"></div>
+          <div class="row-btn"><button class="btn danger small" id="devRelease" type="button">ยกเลิกการเชื่อมต่อ</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="nav" id="nav" hidden aria-label="เมนูหลัก">
+  <div class="nav-in">
+    <button data-go="home" type="button" aria-current="page"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>หน้าหลัก</button>
+    <button data-go="risk" type="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M7 10.5h2l1.2-2.2 1.6 4 1.2-1.8h1.5"/></svg>ประเมินความเสี่ยง</button>
+    <button data-go="protect" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>ป้องกัน</button>
+    <button data-go="profile" type="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg>โปรไฟล์</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+'use strict';
+/* ---------- config: fill these in to leave demo mode ---------- */
+const CFG={SUPABASE_URL:'https://ndchnfclyjsltzhwbkvb.supabase.co',SUPABASE_ANON_KEY:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5kY2huZmNseWpzbHR6aHdia3ZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwMzU0MDAsImV4cCI6MjEwODYxMTQwMH0.KBU7nnFKcsjogZbW3rOyI2UiNwa-8W6eHx8kwMq3DEM',LOG_EVERY_SEC:15};
+
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const DAYS=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const fmtDur=s=>{s=Math.round(s);if(s<60)return 'ไม่ถึง 1 นาที';const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+' ชม. '+m+' น.':m+' น.'};
+const fmtBig=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+' ชม. '+m+' นาที':m+' นาที'};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const S={mode:CFG.SUPABASE_URL?'cloud':'demo',view:'',tab:'home',t:0,user:null,profile:null,
+  week:[],seat:{occupied:false,secs:0},cur:null,cam:{mode:'sim'},sel:6,editing:false,pose:null,device:null,sym:[],aiShown:false,started:false};
+let sb=null, A={n:0,neck:0,trunk:0};
+
+/* ---------- body & posture maths ---------- */
+const bmiOf=p=>p&&p.height&&p.weight?p.weight/Math.pow(p.height/100,2):0;
+function bmiCat(b){ // Asia-Pacific cut-offs used in Thailand
+  if(b<18.5)return ['น้ำหนักน้อย','var(--accent2)'];
+  if(b<23)return ['สมส่วน','var(--good)'];
+  if(b<25)return ['น้ำหนักเกิน','var(--fair)'];
+  if(b<30)return ['อ้วนระดับ 1','var(--poor)'];
+  return ['อ้วนระดับ 2','var(--poor)'];
+}
+function bmiHtml(b){
+  if(!b)return '<div class="muted sm">กรอกส่วนสูงและน้ำหนักเพื่อดูค่า BMI</div>';
+  const [txt,c]=bmiCat(b), pos=clamp((b-15)/25,0,1)*100;
+  return '<div class="bmi-row"><div><div class="muted sm">ค่า BMI</div><div class="bmi-val num">'+b.toFixed(1)+'</div></div><span class="chip" style="color:'+c+'">'+txt+'</span></div>'+
+  '<div class="bmi-bar"><i style="width:14%;background:var(--accent2)"></i><i style="width:18%;background:var(--good)"></i><i style="width:8%;background:var(--fair)"></i><i style="width:20%;background:var(--poor);opacity:.8"></i><i style="width:40%;background:var(--poor)"></i><span class="bmi-mark" style="left:'+pos+'%"></span></div>'+
+  '<div class="bmi-sc"><span>15</span><span>18.5</span><span>23</span><span>25</span><span>30</span><span>40</span></div>'+
+  '<div class="note">เกณฑ์สำหรับคนเอเชีย: 18.5–22.9 สมส่วน</div>';
+}
+function grade(neck,trunk){
+  const nPen=clamp((52-neck)/22,0,1)*50, tPen=clamp((trunk-8)/22,0,1)*50;
+  const score=Math.round(100-nPen-tPen);
+  return {neck,trunk,score,cls:score>=80?0:score>=55?1:2,nc:neck<45?1:0,tc:trunk>15?1:0,ts:Date.now()};
+}
+function setCur(neck,trunk){S.cur=grade(neck,trunk)}
+function simSample(){
+  const f=clamp(S.seat.secs/60/40,0,1), t=Date.now()/1000;
+  setCur(58-24*f+4*Math.sin(t/6)+2*Math.sin(t/2.3), 6+17*f+2.5*Math.sin(t/9));
+}
+const CLS=['ท่านั่งดี','ท่านั่งพอใช้','ท่านั่งเสี่ยง'], CLSC=['var(--good)','var(--fair)','var(--poor)'];
+
+/* ---------- week data ---------- */
+function mkDay(d){return {label:DAYS[d.getDay()],num:d.getDate(),sit_s:0,sit_n:0,good_s:0,fair_s:0,poor_s:0,neck_bad_s:0,trunk_bad_s:0,neck:0,trunk:0}}
+function emptyWeek(){const n=new Date(),o=[];for(let i=6;i>=0;i--){const d=new Date(n);d.setDate(n.getDate()-i);o.push(mkDay(d))}return o}
+function demoWeek(){
+  let seed=11;const r=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+  const w=emptyWeek();
+  w.forEach((d,i)=>{
+    const today=i===6;
+    d.sit_s=Math.round((today?3.6:5.0+r()*3.4)*3600);
+    d.sit_n=today?4:3+Math.floor(r()*4);
+    const poor=today?.12:.08+r()*.14, fair=today?.32:.24+r()*.12, tot=d.sit_s*.97;
+    d.poor_s=Math.round(tot*poor);d.fair_s=Math.round(tot*fair);d.good_s=Math.round(tot)-d.poor_s-d.fair_s;
+    d.neck_bad_s=Math.round((d.fair_s+d.poor_s)*(.78+r()*.22));
+    d.trunk_bad_s=Math.round((d.fair_s+d.poor_s)*(.4+r()*.3));
+    d.neck=38+r()*9;d.trunk=11+r()*8;
+  });
+  return w;
+}
+async function refreshWeek(){
+  if(!sb||!S.user)return;
+  const {data,error}=await sb.rpc('weekly_summary',{p_days:7});
+  if(error||!data)return;
+  S.week=data.map(r=>{const d=new Date(r.day+'T00:00:00');return {label:DAYS[d.getDay()],num:d.getDate(),sit_s:r.sit_seconds||0,sit_n:r.sit_count||0,
+    good_s:r.good_s||0,fair_s:r.fair_s||0,poor_s:r.poor_s||0,neck_bad_s:r.neck_bad_s||0,trunk_bad_s:r.trunk_bad_s||0,neck:+r.avg_neck||0,trunk:+r.avg_trunk||0}});
+  while(S.week.length<7)S.week.unshift(mkDay(new Date()));
+  paint(true);
+}
+const riskIdx=d=>{const p=d.good_s+d.fair_s+d.poor_s;return p?Math.min(100,Math.round((d.fair_s*.6+d.poor_s*1.2)/p*100)):null};
+const dayScore=d=>{const p=d.good_s+d.fair_s+d.poor_s;return p?Math.round((d.good_s+d.fair_s*.6+d.poor_s*.15)/p*100):null};
+
+/* ---------- Supabase ---------- */
+async function initSupabase(){
+  if(S.mode!=='cloud')return;
+  try{
+    await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+    sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY);
+    const {data}=await sb.auth.getSession();
+    if(data&&data.session)await afterLogin(data.session.user,true);
+  }catch(e){S.mode='demo'}
+}
+async function afterLogin(user,silent){
+  S.user={id:user.id,email:user.email};
+  const {data:p}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
+  if(p)S.profile={name:p.name,age:p.age,sex:p.sex,height:p.height_cm,weight:p.weight_kg};
+  else if(S.profile)await upsertProfile();
+  if(S.profile)LS.set('ss_profile',S.profile);
+  await loadDevice();
+  if(silent)return;
+  if(S.profile)enterApp();else{prefill();show('onboard')}
+}
+async function upsertProfile(){
+  const p=S.profile;if(!sb||!S.user||!p)return;
+  await sb.from('profiles').upsert({id:S.user.id,name:p.name,age:p.age,sex:p.sex,height_cm:p.height,weight_kg:p.weight});
+}
+async function loadDevice(){
+  if(!sb||!S.user)return;
+  const {data}=await sb.from('seat_devices').select('device_id,last_seen').maybeSingle();
+  S.device=data||null;
+}
+async function claimDevice(){
+  const el=$('#devErr');el.textContent='';
+  const raw=$('#devCode').value.trim().toUpperCase().replace(/^SEAT-?/,'').replace(/[^A-Z0-9]/g,'');
+  if(raw.length<4){el.textContent='กรอกรหัสอุปกรณ์ให้ครบ';return}
+  const b=$('#devClaim');b.disabled=true;
+  try{
+    const {error}=await sb.rpc('claim_device',{p_code:raw});
+    if(error){
+      const m=error.message||'';
+      el.textContent=/not found/.test(m)?'ไม่พบอุปกรณ์รหัสนี้ ตรวจรหัส และให้ ESP32 ต่อ Wi-Fi ให้เรียบร้อยก่อน':
+        /already claimed/.test(m)?'อุปกรณ์นี้ถูกเชื่อมกับบัญชีอื่นแล้ว':'เชื่อมต่อไม่สำเร็จ: '+m;
+      return;
+    }
+    $('#devCode').value='';
+    await loadDevice();S.seat={occupied:false,secs:0};await pollSeat();paintProfile();
+  }finally{b.disabled=false}
+}
+async function releaseDevice(){
+  if(!sb)return;
+  await sb.rpc('release_device');
+  S.device=null;S.seat={occupied:false,secs:0};S.cur=null;
+  await refreshWeek();paintProfile();
+}
+async function pollSeat(){
+  if(!sb||!S.user)return;
+  const {data}=await sb.from('seat_status').select('occupied,changed_at,updated_at').eq('user_id',S.user.id).maybeSingle();
+  if(!data)return;
+  const was=S.seat.occupied, secs=Math.max(0,(Date.now()-new Date(data.changed_at))/1000);
+  S.seat.online=Date.now()-new Date(data.updated_at)<180000;
+  S.seat.updated=new Date(data.updated_at).getTime();
+  if(data.occupied!==was||Math.abs(S.seat.secs-secs)>5)S.seat.secs=secs;
+  S.seat.occupied=data.occupied;
+  if(!data.occupied)S.cur=null;
+  if(data.occupied!==was)refreshWeek();
+}
+function flushLog(c){
+  if(!sb||!S.user||S.cam.mode!=='live')return;
+  A.n++;A.neck+=c.neck;A.trunk+=c.trunk;
+  if(A.n<CFG.LOG_EVERY_SEC)return;
+  const g=grade(A.neck/A.n,A.trunk/A.n);A={n:0,neck:0,trunk:0};
+  sb.from('posture_logs').insert({neck_angle:+g.neck.toFixed(1),trunk_angle:+g.trunk.toFixed(1),neck_cls:g.nc,trunk_cls:g.tc,cls:g.cls,score:g.score}).then(function(){});
+}
+
+/* ---------- views ---------- */
+function show(v){
+  S.view=v;
+  ['onboard','auth','app'].forEach(id=>{$('#'+id).hidden=id!==v});
+  $('#nav').hidden=v!=='app';
+  const b=$('#badge');
+  if(S.mode==='demo'){b.textContent='โหมดสาธิต · ข้อมูลตัวอย่าง';b.dataset.k='demo'}
+  else if(S.user){b.textContent='เชื่อมต่อ Supabase';b.dataset.k='ok'}
+  else{b.textContent='ยังไม่ได้เข้าสู่ระบบ';b.dataset.k=''}
+  window.scrollTo(0,0);
+}
+function setTab(t){
+  S.tab=t;
+  $$('[data-tab]').forEach(s=>{s.hidden=s.dataset.tab!==t});
+  $$('#nav button').forEach(b=>{if(b.dataset.go===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(t==='protect')paintProtect();
+  if(t==='profile')paintProfile();
+  paint(true);window.scrollTo(0,0);
+}
+function enterApp(){
+  if(S.mode==='demo'){
+    if(!S.started){S.week=demoWeek();S.seat={occupied:true,secs:22*60};S.started=true}
+  }else if(S.user){if(S.week.length<7)S.week=emptyWeek();refreshWeek();pollSeat()}
+  else{S.week=emptyWeek();S.seat={occupied:false,secs:0}}
+  show('app');setTab(S.tab);
+  const u=LS.get('ss_cam','');if(u)$('#camUrl').value=u;
+}
+
+/* ---------- onboarding form ---------- */
+function readForm(){
+  const sx=document.querySelector('input[name=sex]:checked');
+  return {name:$('#f-name').value.trim(),age:+$('#f-age').value,sex:sx?sx.value:'',height:+$('#f-h').value,weight:+$('#f-w').value};
+}
+function validate(p){
+  if(!p.name)return 'กรอกชื่อ';
+  if(!(p.age>=10&&p.age<=100))return 'อายุต้องอยู่ระหว่าง 10–100 ปี';
+  if(!p.sex)return 'เลือกเพศ';
+  if(!(p.height>=100&&p.height<=230))return 'ส่วนสูงต้องอยู่ระหว่าง 100–230 ซม.';
+  if(!(p.weight>=25&&p.weight<=250))return 'น้ำหนักต้องอยู่ระหว่าง 25–250 กก.';
+  return '';
+}
+function prefill(){
+  const p=S.profile||{};
+  $('#f-name').value=p.name||'';$('#f-age').value=p.age||'';$('#f-h').value=p.height||'';$('#f-w').value=p.weight||'';
+  $$('input[name=sex]').forEach(r=>{r.checked=r.value===p.sex});
+  $('#pfErr').textContent='';$('#pfCancel').hidden=!S.editing;
+  $('#pfGo').textContent=S.editing?'บันทึก':'เริ่มใช้งาน';
+  updBmi();
+}
+function updBmi(){const p=readForm();$('#bmiBox').innerHTML=bmiHtml(bmiOf(p))}
+async function saveProfile(e){
+  e.preventDefault();
+  const p=readForm(),m=validate(p);
+  $('#pfErr').textContent=m;if(m)return;
+  S.profile=p;LS.set('ss_profile',p);
+  if(S.mode==='demo'&&S.user){const acc=LS.get('ss_demo_acc',{});acc[S.user.email]=p;LS.set('ss_demo_acc',acc)}
+  if(sb&&S.user)await upsertProfile();
+  S.editing=false;enterApp();
+}
+
+/* ---------- auth ---------- */
+async function doAuth(kind){
+  const email=$('#a-email').value.trim(),pw=$('#a-pw').value,err=$('#authErr');err.textContent='';
+  if(!/^\S+@\S+\.\S+$/.test(email)){err.textContent='กรอกอีเมลให้ถูกต้อง';return}
+  if(pw.length<6){err.textContent='รหัสผ่านอย่างน้อย 6 ตัวอักษร';return}
+  if(S.mode==='demo'){
+    const acc=LS.get('ss_demo_acc',{});
+    S.user={email,demo:true};
+    if(acc[email])S.profile=acc[email];else if(S.profile){acc[email]=S.profile;LS.set('ss_demo_acc',acc)}
+    if(S.profile){LS.set('ss_profile',S.profile);enterApp()}else{S.editing=false;prefill();show('onboard')}
+    return;
+  }
+  try{
+    const r=kind==='signup'?await sb.auth.signUp({email,password:pw}):await sb.auth.signInWithPassword({email,password:pw});
+    if(r.error)throw r.error;
+    if(!r.data.session){err.textContent='ส่งอีเมลยืนยันแล้ว เปิดลิงก์ในอีเมลก่อน แล้วกลับมาเข้าสู่ระบบ';return}
+    await afterLogin(r.data.session.user);
+  }catch(x){err.textContent='เข้าสู่ระบบไม่สำเร็จ: '+(x.message||'ลองใหม่อีกครั้ง')}
+}
+async function logout(){
+  try{if(sb)await sb.auth.signOut()}catch(e){}
+  S.user=null;S.profile=null;S.device=null;S.started=false;S.cur=null;S.editing=false;S.aiShown=false;
+  LS.del('ss_profile');LS.del('ss_ai');$('#aiOut').innerHTML='';setCam('sim');prefill();show('onboard');
+}
+
+/* ---------- painters ---------- */
+function paint(full){
+  if(S.view!=='app')return;
+  if(S.tab==='home')paintHome(full);
+  else if(S.tab==='risk')paintRisk(full);
+  else if(S.tab==='profile'&&full)paintProfile();
+}
+function paintHome(full){
+  const w=S.week[6],occ=S.seat.occupied,guest=S.mode==='cloud'&&!S.user,unpaired=S.mode==='cloud'&&!!S.user&&!S.device;
+  $('#seatCard').dataset.on=occ?'1':'0';
+  $('#seatSt').textContent=guest?'ยังไม่ได้เชื่อมต่อ':unpaired?'ยังไม่ได้เชื่อมอุปกรณ์':occ?'มีคนนั่งอยู่':'เบาะว่าง';
+  $('#seatSub').textContent=guest?'เข้าสู่ระบบที่แท็บโปรไฟล์เพื่อรับสถานะจากเซนเซอร์':
+    unpaired?'กรอกรหัสอุปกรณ์ที่แท็บโปรไฟล์ เพื่อรับสถานะจากเซนเซอร์':
+    (occ?'นั่งต่อเนื่อง ':'ว่างมาแล้ว ')+fmtDur(S.seat.secs)+(S.seat.online===false?' · ไม่ได้รับสัญญาณเซนเซอร์':'');
+  $('#pairBtn').hidden=!unpaired;
+  const sim=$('#simBtn');sim.hidden=S.mode!=='demo';sim.textContent=occ?'จำลองลุกขึ้น':'จำลองนั่ง';
+  const al=$('#sitAlert');
+  if(occ&&S.seat.secs>=1800){al.hidden=false;al.textContent='นั่งต่อเนื่อง '+Math.floor(S.seat.secs/60)+' นาทีแล้ว ลุกยืนยืดเส้นยืดสายสักครู่'}else al.hidden=true;
+  $('#todayDur').textContent=fmtBig(w.sit_s);
+  $('#todayN').textContent=w.sit_n+' ครั้ง';
+  const sc=dayScore(w);$('#todayScore').innerHTML=sc===null?'–':sc+'<span class="muted sm"> /100</span>';
+  const P=w.good_s+w.fair_s+w.poor_s;
+  $('#postBar').innerHTML=P?'<i style="width:'+w.good_s/P*100+'%;background:var(--good)"></i><i style="width:'+w.fair_s/P*100+'%;background:var(--fair)"></i><i style="width:'+w.poor_s/P*100+'%;background:var(--poor)"></i>':'';
+  $('#lgGood').textContent=P?fmtDur(w.good_s):'–';$('#lgFair').textContent=P?fmtDur(w.fair_s):'–';$('#lgPoor').textContent=P?fmtDur(w.poor_s):'–';
+  if(full)$('#barChart').innerHTML=barSvg();
+}
+function barSvg(){
+  const W=340,H=210,L=32,R=6,T=16,B=28,iw=W-L-R,ih=H-T-B,bw=iw/7;
+  const hrs=S.week.map(d=>d.sit_s/3600);
+  const max=Math.max(8,Math.ceil(Math.max.apply(null,hrs)/2)*2);
+  const y=v=>T+ih-v/max*ih;
+  let g='';
+  for(let i=0;i<=4;i++){const v=max/4*i;g+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="t" x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+(v%1?v.toFixed(1):v)+'</text>'}
+  g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(8)+'" y2="'+y(8)+'" stroke="var(--fair)" stroke-dasharray="4 4" opacity=".7"/><text class="t" x="'+(W-R)+'" y="'+(y(8)-4)+'" text-anchor="end">เส้นอ้างอิง 8 ชม.</text>';
+  S.week.forEach((d,i)=>{
+    const cx=L+bw*(i+.5),w=bw*.56,h=d.sit_s/3600,P=d.good_s+d.fair_s+d.poor_s;
+    let yy=y(0);
+    const seg=(v,c)=>{const hh=v/max*ih;yy-=hh;return '<rect x="'+(cx-w/2)+'" y="'+yy+'" width="'+w+'" height="'+Math.max(0,hh)+'" fill="'+c+'"/>'};
+    if(P){g+=seg(h*d.good_s/P,'var(--good)')+seg(h*d.fair_s/P,'var(--fair)')+seg(h*d.poor_s/P,'var(--poor)')}
+    else if(h>0)g+=seg(h,'var(--line)');
+    if(h>0)g+='<text class="'+(i===6?'tb':'t')+'" x="'+cx+'" y="'+(yy-4)+'" text-anchor="middle">'+h.toFixed(1)+'</text>';
+    g+='<text class="'+(i===6?'tb':'t')+'" x="'+cx+'" y="'+(H-10)+'" text-anchor="middle">'+d.label+(i===6?' (วันนี้)':'')+'</text>';
+  });
+  return '<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="กราฟแท่งเวลานั่งรายวัน หน่วยชั่วโมง">'+g+'</svg><div class="muted sm" style="margin-top:2px">หน่วย: ชั่วโมงต่อวัน</div>';
+}
+
+function gaugeSvg(risk,active){
+  const cx=110,cy=100,r=82;
+  const pt=(p,rad)=>{const a=Math.PI*(1-p/100);return [cx+(rad||r)*Math.cos(a),cy-(rad||r)*Math.sin(a)]};
+  const arc=(a,b,c)=>{const p=pt(a),q=pt(b);return '<path d="M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+'A'+r+' '+r+' 0 0 1 '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'" stroke="'+c+'" stroke-width="14" fill="none" opacity="'+(active?1:.35)+'"/>'};
+  let g=arc(0,20,'var(--good)')+arc(20,45,'var(--fair)')+arc(45,100,'var(--poor)');
+  if(active){const n=pt(risk,r-18);g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+n[0].toFixed(1)+'" y2="'+n[1].toFixed(1)+'" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/>'}
+  g+='<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="var(--fg)"/>';
+  g+='<text class="t" x="'+(cx-r)+'" y="'+(cy+18)+'" text-anchor="middle">ต่ำ</text><text class="t" x="'+(cx+r)+'" y="'+(cy+18)+'" text-anchor="middle">สูง</text>';
+  g+='<text x="'+cx+'" y="'+(cy+30)+'" text-anchor="middle" style="fill:var(--fg);font:700 24px var(--font-display)">'+(active?risk+'%':'–')+'</text>';
+  return '<svg class="ch" viewBox="0 0 220 138" role="img" aria-label="มาตรวัดความเสี่ยงท่านั่งปัจจุบัน">'+g+'</svg>';
+}
+function paintRisk(full){
+  const c=S.cur,occ=S.seat.occupied,active=!!(occ&&c&&Date.now()-c.ts<4000),risk=active?100-c.score:0;
+  $('#gauge').innerHTML=gaugeSvg(risk,active);
+  const t=$('#clsTx');
+  if(active){t.textContent=CLS[c.cls];t.style.color=CLSC[c.cls];$('#scoreTx').textContent='คะแนนท่านั่ง '+c.score+'/100';
+    $('#angNeck').textContent=c.neck.toFixed(0)+'°';$('#angTrunk').textContent=c.trunk.toFixed(0)+'°';
+    $('#liveTip').textContent=['รักษาท่านี้ไว้ และลุกยืนทุก 30 นาที','เริ่มก้มหรือยื่นคอ ลองดึงคางเข้าและชิดหลังกับพนักพิง','ยกศีรษะให้หูอยู่เหนือไหล่ ชิดพนักพิง และยกจอให้อยู่ระดับสายตา'][c.cls]}
+  else{t.textContent=occ?'รอข้อมูลจากกล้อง':'ไม่มีคนนั่ง';t.style.color='var(--muted)';$('#scoreTx').textContent=occ?'เชื่อมต่อกล้องที่ตั้งค่ากล้องด้านล่าง':'ระบบหยุดประเมินจนกว่าจะมีคนนั่ง';
+    $('#angNeck').textContent='–';$('#angTrunk').textContent='–';$('#liveTip').textContent=''}
+  if(S.cam.mode==='sim')drawSim();
+  if(full){$('#lineChart').innerHTML=lineSvg();paintSel()}
+}
+function lineSvg(){
+  const W=340,H=200,L=30,R=10,T=12,B=30,iw=W-L-R,ih=H-T-B;
+  const x=i=>L+iw*(i+.5)/7,y=v=>T+ih-v/100*ih;
+  let g='<rect x="'+L+'" y="'+y(50)+'" width="'+iw+'" height="'+(y(25)-y(50))+'" fill="var(--fair)" opacity=".16"/><text class="t" x="'+(W-R-2)+'" y="'+(y(50)+12)+'" text-anchor="end">ปานกลาง</text>';
+  [0,25,50,75,100].forEach(v=>{g+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="t" x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>'});
+  const pts=S.week.map((d,i)=>({i,v:riskIdx(d)})).filter(p=>p.v!==null);
+  const lv=v=>v<25?'var(--good)':v<50?'var(--fair)':'var(--poor)';
+  if(pts.length>1)g+='<polyline fill="none" stroke="var(--accent2)" stroke-width="2" points="'+pts.map(p=>x(p.i).toFixed(1)+','+y(p.v).toFixed(1)).join(' ')+'"/>';
+  pts.forEach(p=>{g+='<circle cx="'+x(p.i)+'" cy="'+y(p.v)+'" r="4.5" fill="'+lv(p.v)+'" stroke="var(--surface)" stroke-width="1.5"/>'});
+  const sp=pts.find(p=>p.i===S.sel);if(sp)g+='<circle cx="'+x(sp.i)+'" cy="'+y(sp.v)+'" r="9" fill="none" stroke="var(--fg)" stroke-width="1.5"/>';
+  S.week.forEach((d,i)=>{g+='<text class="'+(i===S.sel?'tb':'t')+'" x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle">'+d.label+'</text><rect data-i="'+i+'" x="'+(x(i)-iw/14)+'" y="'+T+'" width="'+iw/7+'" height="'+ih+'" fill="transparent" style="cursor:pointer"/>'});
+  return '<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="กราฟเส้นดัชนีความเสี่ยงท่านั่งรายวัน">'+g+'</svg>';
+}
+function paintSel(){
+  const d=S.week[S.sel],v=riskIdx(d),P=d.good_s+d.fair_s+d.poor_s;
+  $('#lineSel').textContent=v===null?DAYS[0]&&('วัน'+d.label+' '+d.num+': ยังไม่มีข้อมูลท่านั่ง'):
+    'วัน'+d.label+' '+d.num+': ดัชนีความเสี่ยง '+v+'% · นั่ง '+fmtDur(d.sit_s)+' · ท่าดี '+Math.round(d.good_s/P*100)+'%';
+}
+
+/* region risk & advice */
+const REG={
+  neck:{name:'คอ',why:'ศีรษะยื่นไปด้านหน้า เพิ่มแรงกดที่กล้ามเนื้อต้นคอ',
+    prevent:['ปรับจอให้ขอบบนอยู่ระดับสายตา ห่างจากตาประมาณ 50–70 ซม.','ดึงคางเข้าเล็กน้อย ให้หูอยู่เหนือไหล่','พักสายตาทุก 20 นาที มองไกลประมาณ 6 เมตร นาน 20 วินาที'],
+    relieve:['Chin tuck: ดึงคางเข้าหาลำคอ ค้าง 5 วินาที ทำ 10 ครั้ง','เอียงศีรษะยืดต้นคอด้านข้าง ค้าง 20–30 วินาที ข้างละ 2 รอบ','ประคบอุ่น 10–15 นาที เมื่อรู้สึกตึง']},
+  shoulder:{name:'บ่าและไหล่',why:'ไหล่ห่อและคอยื่น ทำให้กล้ามเนื้อบ่าทำงานหนัก',
+    prevent:['ข้อศอกทำมุมประมาณ 90 องศา ไหล่ผ่อนคลาย ไม่ยกขึ้น','วางแป้นพิมพ์และเมาส์ให้อยู่ใกล้ลำตัว'],
+    relieve:['ยกไหล่ขึ้นค้าง 3 วินาทีแล้วปล่อย 10 ครั้ง','ยืดอกกับขอบประตู ค้าง 30 วินาที 2 รอบ','หมุนไหล่ไปด้านหลังช้า ๆ 10 ครั้ง']},
+  lower:{name:'หลังส่วนล่าง',why:'ลำตัวโน้มไปด้านหน้าหรือนั่งนาน เพิ่มแรงกดที่หลังส่วนล่าง',
+    prevent:['ชิดหลังกับพนักพิง ให้พนักพิงรองรับส่วนโค้งเอว','เท้าวางราบ เข่าทำมุมประมาณ 90 องศา','ลุกยืนทุก 30 นาที'],
+    relieve:['Cat-cow ช้า ๆ 10 รอบ','ท่าเด็ก (Child pose) ค้าง 30 วินาที','ยืนเอนหลังเบา ๆ ใช้มือดันเอว 5 ครั้ง']},
+  hip:{name:'สะโพกและขา',why:'นั่งต่อเนื่องนาน และลุกเดินน้อย',
+    prevent:['ลุกเดินสั้น ๆ 2–3 นาทีทุก 30 นาที','หลีกเลี่ยงการไขว่ห้างนาน ๆ'],
+    relieve:['ยืดสะโพกด้านหน้า ข้างละ 30 วินาที','ยืดกล้ามเนื้อหลังต้นขา ค้าง 30 วินาที','เดินช้า ๆ 3–5 นาที']}
+};
+function regionRisk(){
+  const W=S.week,sum=k=>W.reduce((a,d)=>a+d[k],0),act=W.filter(d=>d.sit_s>0);
+  const P=sum('good_s')+sum('fair_s')+sum('poor_s');
+  if(!act.length||!P)return null;
+  const nb=sum('neck_bad_s')/P,tb=sum('trunk_bad_s')/P;
+  const avgH=sum('sit_s')/3600/act.length,avgN=act.reduce((a,d)=>a+d.neck,0)/act.length;
+  const sed=clamp((avgH-4)/6,0,1),brk=clamp(1-(sum('sit_n')/act.length/avgH)/2,0,1),b=bmiOf(S.profile);
+  const o={neck:clamp(nb*70+clamp((50-avgN)/20,0,1)*30,0,100),shoulder:clamp(nb*45+tb*35+sed*20,0,100),
+    lower:clamp(tb*65+sed*25+(b>=25?10:0),0,100),hip:clamp(sed*70+brk*30,0,100)};
+  Object.keys(o).forEach(k=>o[k]=Math.round(o[k]));
+  return {r:o,avgH,days:act.length,b};
+}
+const lvl=v=>v>=60?['สูง','var(--poor)']:v>=35?['ปานกลาง','var(--fair)']:['ต่ำ','var(--good)'];
+function paintProtect(){
+  const cached=LS.get('ss_ai',null);
+  if(cached&&cached.result&&!S.aiShown&&S.mode==='cloud'){S.aiShown=true;showAI(cached.result,cached.ts)}
+  const R=regionRisk();
+  if(!R){$('#rankList').innerHTML='<li><span></span><span class="muted">ยังไม่มีข้อมูลเพียงพอ เริ่มนั่งและให้กล้องประเมินท่านั่ง ระบบจะสรุปความเสี่ยงให้ที่นี่</span></li>';
+    $('#bodySvg').innerHTML=bodySvg(null);$('#advice').innerHTML='';$('#riskBasis').textContent='';return}
+  const order=Object.keys(R.r).sort((a,b)=>R.r[b]-R.r[a]);
+  $('#bodySvg').innerHTML=bodySvg(R.r);
+  $('#rankList').innerHTML=order.map((k,i)=>{const v=R.r[k],l=lvl(v);
+    return '<li><span class="rk" style="--c:'+l[1]+'">'+(i+1)+'</span><div><div class="rk-h"><b>'+REG[k].name+'</b><span style="color:'+l[1]+';font-weight:600">'+l[0]+' '+v+'%</span></div><div class="meter" style="--c:'+l[1]+'"><i style="width:'+v+'%"></i></div><div class="muted sm">'+REG[k].why+'</div></div></li>'}).join('');
+  $('#riskBasis').textContent='คำนวณจากข้อมูล '+R.days+' วันล่าสุด: ท่านั่งที่กล้องตรวจพบ เวลานั่งเฉลี่ย '+(R.avgH).toFixed(1)+' ชม./วัน และความถี่ในการลุกขึ้น'+(R.b>=25?' รวมถึงค่า BMI ของคุณ':'');
+  $('#advice').innerHTML=order.slice(0,3).map((k,i)=>{
+    const p=REG[k].prevent.slice();if(k==='lower'&&R.b>=25)p.push('น้ำหนักตัวที่มากขึ้นเพิ่มแรงกดที่หลังส่วนล่าง การเดินเบา ๆ วันละ 30 นาทีช่วยได้');
+    return '<details class="card adv"'+(i===0?' open':'')+'><summary>'+(i+1)+'. '+REG[k].name+' · '+lvl(R.r[k])[0]+'</summary><div class="inner"><div><h3>วิธีป้องกัน</h3><ul>'+p.map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div><h3>วิธีบรรเทาอาการ</h3><ul>'+REG[k].relieve.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></div></details>'}).join('');
+}
+function bodySvg(r){
+  const c=k=>r?lvl(r[k])[1]:'var(--line)';
+  const dot=(x,y,k)=>'<circle cx="'+x+'" cy="'+y+'" r="11" fill="'+c(k)+'" opacity=".28"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="'+c(k)+'"/>';
+  return '<svg viewBox="0 0 120 200" role="img" aria-label="แผนภาพร่างกายแสดงตำแหน่งเสี่ยง"><g fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"><circle cx="60" cy="22" r="14"/><rect x="54" y="34" width="12" height="12" rx="3"/><path d="M36 54q24-12 48 0l4 58q-28 10-56 0z"/><rect x="36" y="114" width="20" height="78" rx="9"/><rect x="64" y="114" width="20" height="78" rx="9"/></g>'+
+    dot(60,42,'neck')+dot(38,58,'shoulder')+dot(82,58,'shoulder')+dot(60,98,'lower')+dot(46,128,'hip')+dot(74,128,'hip')+'</svg>';
+}
+
+function paintProfile(){
+  const p=S.profile||{};
+  $('#prAv').textContent=(p.name||'?').trim().charAt(0).toUpperCase();
+  $('#prName').textContent=p.name||'–';
+  $('#prAge').textContent=p.age?p.age+' ปี':'–';$('#prSex').textContent=p.sex||'–';
+  $('#prH').textContent=p.height?p.height+' ซม.':'–';$('#prW').textContent=p.weight?p.weight+' กก.':'–';
+  $('#prBmi').innerHTML=bmiHtml(bmiOf(p));
+  const u=S.user;
+  $('#prAcc').textContent=u?u.email:'ใช้งานแบบผู้เยี่ยมชม';
+  $('#acctState').textContent=u?'เข้าสู่ระบบด้วย '+u.email:(S.mode==='demo'?'โหมดสาธิต: บัญชีเก็บไว้ในเครื่องนี้เท่านั้น ใช้ทดลองสลับผู้ใช้':'เข้าสู่ระบบเพื่อบันทึกข้อมูลการนั่งลง Supabase');
+  $('#prLogin').hidden=!!u;
+  const cu=!!(sb&&u);
+  $('#devForm').hidden=!cu;$('#devNote').hidden=cu;
+  $('#devNone').hidden=!!S.device;$('#devOk').hidden=!S.device;
+  if(S.device){
+    $('#devId').textContent=S.device.device_id;
+    const age=S.seat.updated?Math.round((Date.now()-S.seat.updated)/1000):null,on=age!==null&&age<180,chip=$('#devOn');
+    chip.textContent=on?'ออนไลน์':'รอสัญญาณ';chip.style.color=on?'var(--good)':'var(--fair)';
+    $('#devSeen').textContent=age===null?'ยังไม่ได้รับสัญญาณจากอุปกรณ์ ตรวจว่าเปิดเครื่องและต่อ Wi-Fi แล้ว':
+      'ได้รับสัญญาณล่าสุดเมื่อ '+(age<90?age+' วินาที':Math.round(age/60)+' นาที')+'ที่แล้ว';
+  }
+}
+
+/* ---------- AI coach (Supabase Edge Function "advice" -> Claude) ---------- */
+const SYMS=[['neck','ปวดคอ'],['shoulder','ปวดบ่า/ไหล่'],['lower','ปวดหลังส่วนล่าง'],['hand','ชามือ/นิ้ว'],['head','ปวดหัว/ตึงขมับ'],['eye','ตาล้า']];
+const AI_LABEL='ขอคำแนะนำจาก AI';
+function syncSym(){$$('#symChips .sym').forEach(b=>b.setAttribute('aria-pressed',S.sym.indexOf(b.dataset.k)>=0?'true':'false'))}
+function aiPayload(){
+  const R=regionRisk();if(!R)return null;
+  const W=S.week,sum=k=>W.reduce((a,d)=>a+d[k],0),act=W.filter(d=>d.sit_s>0),P=sum('good_s')+sum('fair_s')+sum('poor_s');
+  if(!P)return null;
+  const p=S.profile||{},b=bmiOf(p),pct=v=>Math.round(v/P*100),avg=k=>act.reduce((a,d)=>a+d[k],0)/act.length;
+  return {
+    profile:{age:p.age,sex:p.sex,bmi:b?+b.toFixed(1):null,bmi_cat:b?bmiCat(b)[0]:''},
+    week:{days_with_data:R.days,avg_sit_hours_per_day:+R.avgH.toFixed(1),avg_sits_per_day:+(sum('sit_n')/act.length).toFixed(1),
+      good_pct:pct(sum('good_s')),fair_pct:pct(sum('fair_s')),poor_pct:pct(sum('poor_s')),
+      neck_bad_pct:pct(sum('neck_bad_s')),trunk_bad_pct:pct(sum('trunk_bad_s')),
+      avg_neck_angle:Math.round(avg('neck')),avg_trunk_angle:Math.round(avg('trunk'))},
+    risk:R.r,
+    symptoms:S.sym.map(k=>(SYMS.find(s=>s[0]===k)||[])[1]).filter(Boolean)
+  };
+}
+const SAMPLE_AI={
+  summary:'ท่านั่งของคุณทำให้คอยื่นไปข้างหน้าเกือบครึ่งของเวลานั่ง ส่งผลให้บ่าและไหล่ต้องออกแรงค้างไว้ ความเสี่ยงสูงสุดจึงอยู่ที่บ่า/ไหล่และคอ',
+  focus:[{region:'shoulder',title:'บ่าและไหล่',reason:'คอยื่นและไหล่ห่อเกิดขึ้นราว 45% ของเวลานั่ง กล้ามเนื้อบ่าด้านบนจึงเกร็งค้างตลอดวัน',
+    do_now:['ลดไหล่ลงและถอยไปด้านหลังเล็กน้อย แล้วปล่อยให้แขนห้อยสบาย ๆ 5 วินาที','วางข้อศอกให้ทำมุมประมาณ 90 องศา ไม่ยกไหล่ขณะพิมพ์'],
+    exercises:[{name:'ยืดกล้ามเนื้อบ่าด้านบน',how:'นั่งหลังตรง เอียงศีรษะไปทางขวา มือขวาวางเหนือหูแล้วดึงเบา ๆ ให้รู้สึกตึงข้างคอด้านซ้าย',dose:'ค้าง 20–30 วินาที ข้างละ 2 รอบ ทุก 1–2 ชั่วโมง'},
+      {name:'ยืดอกกับขอบประตู',how:'ยกแขนทั้งสองข้างเป็นรูปตัว W ข้างขอบประตู ก้าวขาไปข้างหน้าหนึ่งก้าวให้หน้าอกเปิด',dose:'ค้าง 30 วินาที 2 รอบ'}],
+    desk_fix:['วางคีย์บอร์ดและเมาส์ให้ใกล้ตัว ข้อศอกแนบลำตัว','ถ้าใช้โน้ตบุ๊ก ให้ยกจอให้ขอบบนอยู่ระดับสายตา และต่อคีย์บอร์ดแยก'],
+    watch_out:'ถ้ามีอาการชาร้าวลงแขนหรือปวดมากตอนกลางคืน ควรพบแพทย์'}],
+  daily_plan:['ลุกยืนหรือเดิน 2–3 นาทีทุก 30 นาที','ทำท่ายืดบ่าตอนพักเที่ยงและก่อนเลิกงาน','ดื่มน้ำและพักสายตาทุก 20 นาที'],
+  see_doctor:'ปวดร้าวลงแขน ชา อ่อนแรง หรืออาการไม่ดีขึ้นภายใน 2 สัปดาห์'
+};
+function showAI(r,ts,sample){
+  const R=regionRisk(),li=a=>(Array.isArray(a)?a:[]).map(t=>'<li>'+esc(t)+'</li>').join('');
+  let h='<div class="note" style="margin-top:12px">'+(sample?'ตัวอย่างคำตอบ (โหมดสาธิต) · ':'')+'สร้างเมื่อ '+esc(new Date(ts).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}))+'</div>';
+  if(r.summary)h+='<p style="margin:8px 0 0">'+esc(r.summary)+'</p>';
+  (Array.isArray(r.focus)?r.focus:[]).slice(0,3).forEach(f=>{
+    const reg=REG[f.region],v=R&&R.r[f.region]!=null?R.r[f.region]:null,l=v!==null?lvl(v):null;
+    h+='<div class="ai-item"><b><span>'+esc(f.title||(reg&&reg.name)||'')+'</span>'+(l?'<span style="color:'+l[1]+'">'+l[0]+' '+v+'%</span>':'')+'</b>';
+    if(f.reason)h+='<p class="why">'+esc(f.reason)+'</p>';
+    if(f.do_now&&f.do_now.length)h+='<h3>ทำตอนนี้</h3><ul>'+li(f.do_now)+'</ul>';
+    if(Array.isArray(f.exercises)&&f.exercises.length)h+='<h3>ท่าบริหาร</h3><ul>'+f.exercises.map(x=>'<li><b>'+esc(x.name||'')+'</b>'+(x.dose?' · '+esc(x.dose):'')+(x.how?'<br><span class="muted">'+esc(x.how)+'</span>':'')+'</li>').join('')+'</ul>';
+    if(f.desk_fix&&f.desk_fix.length)h+='<h3>ปรับที่โต๊ะทำงาน</h3><ul>'+li(f.desk_fix)+'</ul>';
+    if(f.watch_out)h+='<p class="sm" style="margin:10px 0 0"><b>ข้อควรระวัง:</b> '+esc(f.watch_out)+'</p>';
+    h+='</div>';
+  });
+  if(r.daily_plan&&r.daily_plan.length)h+='<div class="ai-item"><b>แผนวันนี้</b><ul style="margin-top:8px">'+li(r.daily_plan)+'</ul></div>';
+  if(r.see_doctor)h+='<div class="ai-warn"><b>ควรพบแพทย์เมื่อ</b> '+esc(r.see_doctor)+'</div>';
+  h+='<p class="note" style="margin:12px 0 0">คำแนะนำสร้างโดย AI จากข้อมูลท่านั่งของคุณ เป็นข้อมูลทั่วไป ไม่ใช่การวินิจฉัยโรค</p>';
+  $('#aiOut').innerHTML=h;
+}
+async function aiErrText(e){
+  let m='',st=0;
+  try{if(e&&e.context){st=e.context.status||0;if(e.context.json){const j=await e.context.json();m=(j&&j.error)||''}}}catch(_){}
+  if(m==='quota')return 'วันนี้ใช้สิทธิ์ขอคำแนะนำครบแล้ว ลองใหม่พรุ่งนี้';
+  if(m==='no_key')return 'ผู้ดูแลระบบยังไม่ได้ตั้งค่า GEMINI_API_KEY ใน Supabase';
+  if(m==='busy')return 'บริการ AI ใช้งานหนักหรือโควตาฟรีเต็มชั่วคราว รอสักครู่แล้วลองใหม่';
+  if(m==='auth')return 'เข้าสู่ระบบใหม่อีกครั้งแล้วลองใหม่';
+  if(st===404)return 'ยังไม่ได้ Deploy ฟังก์ชัน advice ใน Supabase';
+  if(m==='ai_failed'||m==='bad_output')return 'AI ตอบกลับไม่สำเร็จ ลองใหม่อีกครั้ง';
+  return 'เรียกใช้ AI ไม่สำเร็จ ตรวจอินเทอร์เน็ตและลองใหม่';
+}
+async function askAI(){
+  const err=$('#aiErr'),btn=$('#aiGo');err.textContent='';
+  const body=aiPayload();
+  if(!body){err.textContent='ยังไม่มีข้อมูลท่านั่งเพียงพอ ใช้งานเบาะสักพักแล้วขอใหม่';return}
+  if(S.mode==='demo'){showAI(SAMPLE_AI,Date.now(),true);return}
+  if(!sb||!S.user){err.textContent='เข้าสู่ระบบก่อนใช้ผู้ช่วย AI';return}
+  btn.disabled=true;btn.textContent='AI กำลังวิเคราะห์…';
+  try{
+    const {data,error}=await sb.functions.invoke('advice',{body});
+    if(error)throw error;
+    if(!data||!data.result)throw new Error('empty');
+    LS.set('ss_ai',{ts:Date.now(),result:data.result});S.aiShown=true;
+    showAI(data.result,Date.now());
+  }catch(e){err.textContent=await aiErrText(e)}
+  finally{btn.disabled=false;btn.textContent=AI_LABEL}
+}
+
+/* ---------- camera: simulation & live AI ---------- */
+function drawSim(){
+  const canvas=$('#camCv');if(canvas.hidden)return;
+  const g=canvas.getContext('2d'),W=canvas.width,H=canvas.height,c=S.cur;
+  g.clearRect(0,0,W,H);g.fillStyle=col('--surface2');g.fillRect(0,0,W,H);
+  g.fillStyle=col('--muted');g.font='12px '+col('--font-body');g.textAlign='left';
+  const demo=S.mode==='demo';
+  if(!demo){g.textAlign='center';g.font='14px '+col('--font-body');g.fillText('ยังไม่ได้เชื่อมต่อกล้อง ESP32-CAM',W/2,H/2);return}
+  g.fillText('ภาพจำลอง (โหมดสาธิต)',10,18);
+  const floor=H-16;g.strokeStyle=col('--line');g.lineWidth=2;g.beginPath();g.moveTo(10,floor);g.lineTo(W-10,floor);g.stroke();
+  if(!S.seat.occupied||!c){g.textAlign='center';g.font='14px '+col('--font-body');g.fillText('ไม่มีคนนั่ง',W/2,H/2);return}
+  const hip=[120,170],tr=c.trunk*Math.PI/180,cv=c.neck*Math.PI/180;
+  const sh=[hip[0]+Math.sin(tr)*82,hip[1]-Math.cos(tr)*82],ear=[sh[0]+Math.cos(cv)*38,sh[1]-Math.sin(cv)*38];
+  const knee=[hip[0]+76,hip[1]-2],foot=[knee[0]+4,floor];
+  g.lineCap='round';g.strokeStyle=col('--line');g.lineWidth=6;
+  g.beginPath();g.moveTo(72,hip[1]+12);g.lineTo(160,hip[1]+12);g.moveTo(76,hip[1]+12);g.lineTo(72,80);g.moveTo(116,hip[1]+12);g.lineTo(116,floor);g.stroke();
+  const bc=col(CLSC[c.cls].replace('var(','').replace(')',''));
+  g.strokeStyle=bc;g.fillStyle=bc;
+  g.lineWidth=13;g.beginPath();g.moveTo(hip[0],hip[1]);g.lineTo(sh[0],sh[1]);g.stroke();
+  g.lineWidth=9;g.beginPath();g.moveTo(hip[0],hip[1]);g.lineTo(knee[0],knee[1]);g.lineTo(foot[0],foot[1]);g.stroke();
+  g.lineWidth=8;g.beginPath();g.moveTo(sh[0],sh[1]);g.lineTo(ear[0],ear[1]);g.stroke();
+  g.beginPath();g.arc(ear[0]+3,ear[1]-7,16,0,7);g.fill();
+  g.strokeStyle=col('--fg');g.fillStyle=col('--fg');g.lineWidth=1.5;g.setLineDash([4,4]);
+  g.beginPath();g.moveTo(sh[0],sh[1]);g.lineTo(sh[0]+64,sh[1]);g.moveTo(hip[0],hip[1]);g.lineTo(hip[0],hip[1]-100);g.stroke();g.setLineDash([]);
+  g.beginPath();g.arc(sh[0],sh[1],28,-cv,0);g.stroke();
+  g.font='600 12px '+col('--font-body');g.textAlign='left';g.fillText('คอ '+c.neck.toFixed(0)+'°',sh[0]+34,sh[1]-8);
+  g.fillText('ลำตัว '+c.trunk.toFixed(0)+'°',hip[0]+8,hip[1]-100);
+}
+async function loadPose(){
+  const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  const m=await import(base+'/vision_bundle.mjs');
+  const fs=await m.FilesetResolver.forVisionTasks(base+'/wasm');
+  return m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'},runningMode:'IMAGE',numPoses:1});
+}
+function camMsg(t){$('#camMsg').textContent=t}
+function setCam(m){
+  S.cam.mode=m;clearTimeout(S.cam.timer);
+  $('#camImg').hidden=m!=='live';$('#camOv').hidden=m!=='live';$('#camCv').hidden=m==='live';
+  $('#camSrc').textContent=m==='live'?'ESP32-CAM · ตรวจจับท่าทางด้วย AI':(S.mode==='demo'?'ภาพจำลอง':'ยังไม่เชื่อมต่อ');
+  if(m==='sim'){$('#camImg').removeAttribute('src');S.cur=null}
+}
+async function connectCam(){
+  const url=$('#camUrl').value.trim();
+  if(!url){camMsg('ใส่ที่อยู่สตรีมของกล้องก่อน');return}
+  LS.set('ss_cam',url);camMsg('กำลังโหลดโมเดล AI…');
+  try{if(!S.pose)S.pose=await loadPose()}
+  catch(e){camMsg('โหลดโมเดลท่าทางไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่');return}
+  const img=$('#camImg');img.onerror=()=>{camMsg('เชื่อมต่อกล้องไม่ได้ ตรวจที่อยู่และ Wi-Fi');setCam('sim')};
+  img.onload=()=>camMsg('');img.src=url;setCam('live');camMsg('กำลังเชื่อมต่อกล้อง…');S.cam.ema=null;liveLoop();
+}
+const work=document.createElement('canvas');
+function measure(lm,W,H){
+  const L=[7,11,23],R=[8,12,24],vis=a=>a.reduce((s,i)=>s+(lm[i].visibility||0),0);
+  const idx=vis(L)>=vis(R)?L:R;if(vis(idx)<1.2)return null;
+  const P=i=>[lm[i].x*W,lm[i].y*H],E=P(idx[0]),Sh=P(idx[1]),Hp=P(idx[2]),N=P(0),f=(N[0]-E[0])>=0?1:-1;
+  const dy=Sh[1]-E[1],tdy=Hp[1]-Sh[1];if(dy<=0||tdy<=0)return null;
+  return {neck:Math.min(90,Math.atan2(dy,Math.max(0,(E[0]-Sh[0])*f))*180/Math.PI),trunk:Math.atan2(Math.max(0,(Sh[0]-Hp[0])*f),tdy)*180/Math.PI,E,Sh,Hp};
+}
+function overlay(m,W,H){
+  const ov=$('#camOv');ov.width=W;ov.height=H;const g=ov.getContext('2d');g.clearRect(0,0,W,H);
+  g.strokeStyle=col('--accent');g.fillStyle=col('--accent');g.lineWidth=Math.max(3,W/160);g.lineCap='round';
+  g.beginPath();g.moveTo(m.E[0],m.E[1]);g.lineTo(m.Sh[0],m.Sh[1]);g.lineTo(m.Hp[0],m.Hp[1]);g.stroke();
+  [m.E,m.Sh,m.Hp].forEach(p=>{g.beginPath();g.arc(p[0],p[1],g.lineWidth*1.6,0,7);g.fill()});
+}
+function liveLoop(){
+  if(S.cam.mode!=='live')return;
+  const img=$('#camImg');
+  try{
+    if(S.seat.occupied&&img.naturalWidth&&S.pose){
+      const W=img.naturalWidth,H=img.naturalHeight;work.width=W;work.height=H;work.getContext('2d').drawImage(img,0,0,W,H);
+      const res=S.pose.detect(work),lm=res.landmarks&&res.landmarks[0];
+      if(lm){const m=measure(lm,W,H);if(m){const e=S.cam.ema=S.cam.ema?{n:S.cam.ema.n*.7+m.neck*.3,t:S.cam.ema.t*.7+m.trunk*.3}:{n:m.neck,t:m.trunk};setCur(e.n,e.t);overlay(m,W,H);camMsg('')}else camMsg('ตัวคนไม่ชัด ปรับมุมกล้องให้เห็นหู ไหล่ และสะโพก')}
+    }
+  }catch(e){camMsg('อ่านภาพจากกล้องไม่ได้ (กล้องต้องเปิด CORS)')}
+  S.cam.timer=setTimeout(liveLoop,400);
+}
+
+/* ---------- main tick ---------- */
+function tick(){
+  if(S.view!=='app')return;
+  S.t++;S.seat.secs++;
+  const w=S.week[6];if(!w)return;
+  if(S.seat.occupied){
+    w.sit_s++;
+    if(S.cam.mode==='sim'&&S.mode==='demo')simSample();
+    const c=S.cur;
+    if(c&&Date.now()-c.ts<4000){w[['good_s','fair_s','poor_s'][c.cls]]++;if(c.nc)w.neck_bad_s++;if(c.tc)w.trunk_bad_s++;flushLog(c)}
+  }
+  paint(S.t%5===1);
+}
+
+/* ---------- wiring ---------- */
+$('#pf').addEventListener('submit',saveProfile);
+$('#pf').addEventListener('input',()=>{updBmi();$('#pfErr').textContent=''});
+$('#pfCancel').addEventListener('click',()=>{S.editing=false;enterApp()});
+$('#toAuth').addEventListener('click',()=>{S.prev='onboard';$('#authErr').textContent='';show('auth')});
+$('#prLogin').addEventListener('click',()=>{S.prev='app';$('#authErr').textContent='';show('auth')});
+$('#aBack').addEventListener('click',()=>{if(S.prev==='app')enterApp();else show('onboard')});
+$('#af').addEventListener('submit',e=>{e.preventDefault();doAuth('login')});
+$('#aSignup').addEventListener('click',()=>doAuth('signup'));
+$('#prLogout').addEventListener('click',logout);
+$('#prEdit').addEventListener('click',()=>{S.editing=true;prefill();show('onboard')});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)setTab(b.dataset.go)});
+$('#simBtn').addEventListener('click',()=>{
+  const occ=!S.seat.occupied;S.seat.occupied=occ;S.seat.secs=0;
+  if(occ)S.week[6].sit_n++;else S.cur=null;
+  paint(true);
+});
+$('#lineChart').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r){S.sel=+r.dataset.i;$('#lineChart').innerHTML=lineSvg();paintSel()}});
+$('#camGo').addEventListener('click',connectCam);
+$('#devClaim').addEventListener('click',claimDevice);
+$('#devCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();claimDevice()}});
+$('#devRelease').addEventListener('click',releaseDevice);
+$('#pairBtn').addEventListener('click',()=>setTab('profile'));
+$('#aiGo').addEventListener('click',askAI);
+$('#symChips').innerHTML=SYMS.map(s=>'<button type="button" class="sym" data-k="'+s[0]+'" aria-pressed="false">'+s[1]+'</button>').join('');
+$('#symChips').addEventListener('click',e=>{
+  const b=e.target.closest('.sym');if(!b)return;
+  const k=b.dataset.k,i=S.sym.indexOf(k);
+  if(i<0)S.sym.push(k);else S.sym.splice(i,1);
+  LS.set('ss_sym',S.sym);syncSym();
+});
+if(S.mode==='demo')$('#authNote').textContent='โหมดสาธิต: กรอกอีเมลและรหัสผ่านอะไรก็ได้เพื่อทดลองสลับผู้ใช้ ข้อมูลเก็บในเครื่องนี้เท่านั้น';
+
+(async function boot(){
+  await initSupabase();
+  const p=LS.get('ss_profile',null);
+  if(p&&!S.profile)S.profile=p;
+  setCam('sim');
+  S.sym=LS.get('ss_sym',[]);syncSym();
+  setInterval(tick,1000);
+  if(sb){setInterval(pollSeat,3000);setInterval(refreshWeek,30000)}
+  if(S.profile)enterApp();else{prefill();show('onboard')}
+})();
+})();
+</script>
+</html>
